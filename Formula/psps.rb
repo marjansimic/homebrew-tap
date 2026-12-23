@@ -2,8 +2,8 @@ class Psps < Formula
   desc "Turn natural language requests into Git commands for review"
   homepage "https://github.com/marjansimic/psps"
   url "https://github.com/marjansimic/psps.git",
-      revision: "29134311485afcf069cdca0de97ed0b35438c8c7"
-  version "0.2.0"
+      revision: "f65321c1d766d16bae92b6e4fb7a7ba7df341741"
+  version "0.3.0"
   license "MIT"
 
   depends_on "node"
