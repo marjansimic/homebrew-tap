@@ -1,0 +1,33 @@
+name: Update psps
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-psps
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check latest stable psps release
+        run: python3 .github/scripts/update-psps.py
+      - name: Publish formula changes
+        run: |
+          ruby -c Formula/psps.rb
+          git diff --check
+          if git diff --quiet -- Formula/psps.rb; then
+            echo "Already up to date"
+            exit 0
+          fi
+          version=$(awk '/^  version / {print $2}' Formula/psps.rb | tr -d '"')
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update psps to $version" -- Formula/psps.rb
+          git push origin HEAD:main
