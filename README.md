@@ -1,10 +1,8 @@
 # Marjan’s Homebrew tap
 
-Sign in with a GitHub account that can read both this tap and [psps](https://github.com/marjansimic/psps). If HTTPS Git access already works, skip the first two commands.
+Install [psps](https://github.com/marjansimic/psps), a CLI that turns plain English into Git commands for review.
 
 ```sh
-gh auth login
-gh auth setup-git
 brew tap marjansimic/tap
 brew trust --formula marjansimic/tap/psps
 brew install marjansimic/tap/psps
