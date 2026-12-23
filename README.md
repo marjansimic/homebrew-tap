@@ -5,6 +5,8 @@ Sign in with a GitHub account that can read both this tap and [psps](https://git
 ```sh
 gh auth login
 gh auth setup-git
+brew tap marjansimic/tap
+brew trust --formula marjansimic/tap/psps
 brew install marjansimic/tap/psps
 psps --setup
 ```
